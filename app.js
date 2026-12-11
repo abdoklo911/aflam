@@ -16,6 +16,7 @@
   var el = {};
   var current = null;      // العنصر المفتوح حالياً
   var gateTimer = null;
+  var gateAdLoaded = false;
   var lastFocus = null;
 
   /* ---------- أيقونات التصنيفات ---------- */
@@ -280,7 +281,18 @@
 
   /* ---------- بوابة الإعلان ---------- */
 
+  function loadGateAd() {
+    if (gateAdLoaded) return;
+    var holder = document.getElementById('gateAdCode');
+    if (!holder) return;
+    gateAdLoaded = true;
+    var s = document.createElement('script');
+    s.textContent = holder.textContent;
+    document.body.appendChild(s);
+  }
+
   function openGate(item) {
+    loadGateAd();
     current = item;
     el.gate.hidden = false;
     el.gate.classList.remove('closing');
@@ -456,3 +468,4 @@
     boot();
   }
 })();
+
