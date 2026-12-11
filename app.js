@@ -283,11 +283,26 @@
 
   function loadGateAd() {
     if (gateAdLoaded) return;
+    gateAdLoaded = true;
+    try {
+      if (sessionStorage.getItem('aflam-vignette-session') === 'shown') return;
+      sessionStorage.setItem('aflam-vignette-session', 'shown');
+    } catch (e) {
+      // Keep the in-memory guard if session storage is unavailable.
+    }
     var holder = document.getElementById('gateAdCode');
     if (!holder) return;
-    gateAdLoaded = true;
     var s = document.createElement('script');
     s.textContent = holder.textContent;
+    document.body.appendChild(s);
+  }
+
+  function loadOnclickAd() {
+    if (window.aflamOnclickAdLoaded) return;
+    window.aflamOnclickAdLoaded = true;
+    var s = document.createElement('script');
+    s.dataset.zone = '12472536';
+    s.src = 'https://al5sm.com/tag.min.js';
     document.body.appendChild(s);
   }
 
@@ -433,6 +448,7 @@
 
     el.watchBtn.addEventListener('click', function () {
       var item = current;
+      loadOnclickAd();
       closeModal();
       setTimeout(function () { openGate(item); }, 120);
     });
@@ -468,4 +484,3 @@
     boot();
   }
 })();
-
