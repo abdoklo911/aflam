@@ -3,45 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أفلامنا — بيت الأفلام المصرية</title>
-<meta name="description" content="أفلام مصرية قصيرة مصنوعة بالذكاء الاصطناعي، بتتفرج عليها من هنا على طول من غير تحميل.">
-<meta name="theme-color" content="#0f0d0c">
+<title>أفلامنا — الرئيسية</title>
+<meta name="description" content="أفلامنا — أفلام قصيرة مصرية، بتتفرج عليها من هنا على طول.">
+<meta name="theme-color" content="#8c1c1c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="أفلامنا — بيت الأفلام المصرية">
-<meta property="og:description" content="أفلام مصرية قصيرة مصنوعة بالذكاء الاصطناعي، بتتفرج عليها من هنا على طول من غير تحميل.">
+<meta property="og:title" content="أفلامنا">
+<meta property="og:description" content="أفلام قصيرة مصرية، بتتفرج عليها من هنا على طول.">
 <meta property="og:image" content="media/day1/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0d0c'/%3E%3Cpath d='M25 18l22 14-22 14z' fill='%23e0a15c'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c1c1c'/%3E%3Cpath d='M25 18l22 14-22 14z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#/">أفلامنا<span class="brand-dot">.</span></a>
-    <nav class="nav" id="nav">
-      <a href="#/" data-route="/">الأفلام</a>
-      <a href="#/about" data-route="/about">عن الموقع</a>
-    </nav>
+
+<header class="app-header">
+  <h1 class="app-title" id="pageTitle">الرئيسية</h1>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchBtn" type="button" aria-label="بحث" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+    </button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="التصنيفات" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main id="app" class="wrap" aria-live="polite">
-  <p class="loading">لحظة…</p>
+<div class="search-bar" id="searchBar">
+  <input id="searchInput" type="search" inputmode="search" placeholder="ابحث عن فيلم أو مشهد…" autocomplete="off">
+</div>
+
+<main class="app-main">
+  <div class="section-head">
+    <h2 id="sectionTitle">أحدث المشاهد</h2>
+    <span id="sectionCount"></span>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="state-msg" id="stateMsg" hidden></p>
+  <footer class="app-footer" id="appFooter">
+    <span>أفلامنا · أفلام قصيرة بالذكاء الاصطناعى</span>
+  </footer>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>أفلامنا — أفلام قصيرة مصنوعة بالذكاء الاصطناعي.</p>
-    <p class="fine">الموقع مجانى بالكامل ومستضاف على GitHub Pages.</p>
+<!-- درج التصنيفات -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="التصنيفات" aria-hidden="true">
+  <div class="drawer-head">
+    <span>التصنيفات</span>
+    <button class="icon-btn small" id="drawerClose" type="button" aria-label="قفل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </div>
-</footer>
+  <ul class="cat-list" id="catList"></ul>
+</aside>
 
-<noscript>
-  <div class="wrap"><p>الموقع محتاج JavaScript عشان يشغّل المشاهد. فعّله من إعدادات المتصفح.</p></div>
-</noscript>
+<!-- بوب أب المشاهدة / التحميل -->
+<div class="modal-wrap" id="modalWrap" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="قفل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="modal-title" id="modalTitle"></p>
+    <button class="action-btn" id="watchBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>مشاهدة</span>
+    </button>
+    <a class="action-btn" id="downloadBtn" href="#" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg>
+      <span>تحميل</span>
+    </a>
+  </div>
+</div>
 
-<script src="assets/js/app.js"></script>
+<!-- بوابة الإعلان -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-top">
+    <span class="ad-label">إعلان</span>
+  </div>
+
+  <div class="gate-stage">
+  <div class="ad-box" id="adSlot">
+    <!--
+      ================== مكان كود Monetag ==================
+      حط كود الإعلان بتاع Monetag هنا جوه الـ div ده بالظبط.
+      أول ما الكود يتحط، الحدود المتقطعة بتختفى لوحدها والمربع
+      بيعرض الإعلان. (مفيش أى كود إعلانات أو تتبع فى الموقع دلوقتى.)
+      ======================================================
+    -->
+  </div>
+  </div>
+
+  <div class="gate-bottom">
+    <p class="gate-hint" id="gateHint">الإعلان هيتخطى بعد ٥ ثوانى…</p>
+    <button class="skip-btn" id="skipBtn" type="button" hidden>تخطى الإعلان</button>
+  </div>
+</div>
+
+<!-- المشغل -->
+<section class="player" id="player" aria-label="المشغل" hidden>
+  <div class="player-head">
+    <button class="icon-btn small" id="playerClose" type="button" aria-label="قفل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="player-titles">
+      <h2 id="playerFilm"></h2>
+      <p id="playerMeta"></p>
+    </div>
+  </div>
+
+  <video id="video" controls playsinline preload="metadata" poster=""></video>
+
+  <div class="player-info">
+    <h3 id="sceneTitle"></h3>
+    <p id="sceneNote"></p>
+    <blockquote id="sceneDialogue" hidden></blockquote>
+  </div>
+
+  <div class="scene-strip" id="sceneStrip" aria-label="مشاهد الفيلم"></div>
+
+  <div class="player-nav">
+    <button class="nav-btn" id="prevBtn" type="button">المشهد السابق</button>
+    <button class="nav-btn" id="nextBtn" type="button">المشهد التالى</button>
+  </div>
+</section>
+
+<noscript><p class="state-msg">الموقع محتاج JavaScript عشان يشتغل. فعّله من إعدادات المتصفح.</p></noscript>
+
+<script src="app.js"></script>
 </body>
 </html>
